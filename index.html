@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hey Shruti 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #dff3ff);
+      font-family: Arial, sans-serif;
+    }
+
+    #card {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      width: 280px;
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #ff7aa2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255,122,162,0.4);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="card">
+    <h2>🌸 Hey</h2>
+    <p>kaise ho?<br>Are you okay?</p>
+    <button onclick="playAll()">Tap me</button>
+  </div>
+
+  <!-- Voice -->
+  <audio id="voice">
+    <source src="hello-shruti.mp3 " type="audio/mpeg">
+  </audio>
+
+  <!-- Background song -->
+  <audio id="song" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function playAll() {
+      // Play the voice
+      document.getElementById("voice").play();
+
+      // Play background song softly
+      const bg = document.getElementById("song");
+      bg.volume = 0.4;
+      bg.play();
+
+      // Change text in the card
+      document.getElementById("card").innerHTML =
+        "<h2>🙂</h2><p>sorry agar aisa laga ho ki mai apko diaturb kar rha<br> so i am gonna ask are we on a good terms? matlab mai apko bhul sakta hu?🌸</p>";
+    }
+  </script>
+
+</body>
+</html>
